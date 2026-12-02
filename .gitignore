@@ -1,0 +1,6 @@
+# artefactos de revisión (capturas y mediciones)
+.taste-skill/
+
+# originales a tamaño completo: solo se publican las versiones de assets/opt
+assets/*.png
+assets/*.jpg

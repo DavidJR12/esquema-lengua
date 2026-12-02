@@ -1,797 +1,1565 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lengua y Literatura | Con Ejemplos Visuales</title>
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lengua y Literatura · Todo el temario, sin huecos</title>
+<meta name="description" content="Resumen completo de Lengua y Literatura para el examen: propiedades del texto, morfología, sintaxis, figuras literarias, métrica, Edad Media y Cantar de mio Cid.">
+<meta name="theme-color" content="#eeefe8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>
+    (function () {
+        try {
+            var guardado = localStorage.getItem("lengua-tema");
+            var oscuro = guardado ? guardado === "oscuro" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+            if (oscuro) document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {}
+    })();
+</script>
+<style>
+    :root {
+        --ground: #e8eae7;
+        --ink: #14181a;
+        --soft: #59635f;
+        --tone: #e3e5dc;
+        --accent: #a8271f;
+        --accent-ink: #f6f3ea;
+        --field: #14181a;
+        --field-ink: #eeefe8;
+        --field-soft: #a9b0aa;
+        --close-ground: #a8271f;
+        --close-ink: #f6f3ea;
+        --table-line: #c9ccc2;
+        --display: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+        --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+        --pad: clamp(1rem, 4vw, 3.5rem);
+        --axis: 33%;
+        --gap: clamp(1.25rem, 2.4vw, 2.5rem);
+        --section: clamp(4.75rem, 8.5vw, 9rem);
+        --t-display: clamp(2.35rem, 5.2vw, 4.75rem);
+        --t-h2: clamp(1.85rem, 3.5vw, 2.9rem);
+        --t-h3: clamp(1.2rem, 1.7vw, 1.5rem);
+        --t-lead: clamp(1.06rem, 1.35vw, 1.375rem);
+        --t-body: clamp(1.0625rem, 0.99rem + 0.3vw, 1.1875rem);
+        --t-small: 0.9375rem;
+        color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+        --ground: #14171a;
+        --ink: #ecece4;
+        --soft: #a4aca6;
+        --tone: #1d2225;
+        --accent: #e2665c;
+        --accent-ink: #14171a;
+        --field: #1b2023;
+        --field-ink: #ecece4;
+        --field-soft: #99a19b;
+        --close-ground: #7d241e;
+        --close-ink: #f4ece6;
+        --table-line: #333a3d;
+        color-scheme: dark;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        background: var(--ground);
+        color: var(--ink);
+        font-family: var(--text);
+        font-size: var(--t-body);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a { color: inherit; }
+
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    .wrap { padding-left: var(--pad); padding-right: var(--pad); }
+
+    /* ---------- cabecera ---------- */
+    .topbar {
+        position: relative;
+        z-index: 30;
+        background: var(--ground);
+    }
+
+    .topbar-in {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding-top: 1.1rem;
+        padding-bottom: 1.1rem;
+    }
+
+    .wordmark {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+        line-height: 1.1;
+    }
+
+    .wordmark span { display: block; font-weight: 600; color: var(--soft); font-size: 0.85rem; letter-spacing: 0; }
+
+    .topbar nav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); }
+
+    .topbar nav a {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+    }
+
+    .topbar nav a:hover { color: var(--accent); }
+
+    .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.4rem;
+        height: 2.4rem;
+        background: none;
+        border: 0;
+        color: var(--ink);
+        cursor: pointer;
+    }
+
+    .icon-btn:hover { color: var(--accent); }
+
+    .icon-btn svg { width: 18px; height: 18px; }
+    .i-sun { display: none; }
+    :root[data-theme="dark"] .i-sun { display: block; }
+    :root[data-theme="dark"] .i-moon { display: none; }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        background: var(--ink);
+        color: var(--ground);
+        border: 0;
+        padding: 0.85rem 1.25rem;
+        cursor: pointer;
+        transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover { background: var(--accent); color: var(--accent-ink); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn--ghost {
+        background: none;
+        color: var(--ink);
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .btn--ghost:hover { background: none; color: var(--accent); }
+
+    .btn--field { background: var(--field-ink); color: var(--field); }
+    .btn--field:hover { background: var(--accent-ink); color: var(--accent); }
+
+    /* ---------- héroe ---------- */
+    .mosaic {
+        display: grid;
+        grid-template-columns: 1fr 1.35fr 1fr;
+        height: clamp(18rem, 44svh, 34rem);
+        gap: 2px;
+        background: var(--ground);
+    }
+
+    .mosaic figure { position: relative; overflow: hidden; background: var(--tone); }
+
+    .mosaic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    .mosaic .stack img {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1.6s ease;
+    }
+
+    .mosaic .stack img.on { opacity: 1; }
+
+    .hero-copy {
+        display: grid;
+        grid-template-columns: var(--axis) 1fr;
+        gap: var(--gap);
+        padding-top: clamp(2rem, 5vw, 4rem);
+        padding-bottom: clamp(2rem, 5vw, 4rem);
+    }
+
+    .hero-side {
+        font-size: var(--t-small);
+        line-height: 1.5;
+        color: var(--soft);
+        padding-top: 0.6rem;
+    }
+
+    .hero-side strong { color: var(--ink); font-weight: 600; }
+
+    h1 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: var(--t-display);
+        line-height: 0.92;
+        letter-spacing: -0.035em;
+        max-width: 20ch;
+    }
+
+    .hero-main h1 { max-width: 14ch; }
+
+    .standfirst {
+        font-size: var(--t-lead);
+        line-height: 1.45;
+        margin-top: clamp(1.25rem, 2.5vw, 2rem);
+        max-width: 46ch;
+    }
+
+    .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: clamp(1.5rem, 3vw, 2.25rem);
+        flex-wrap: wrap;
+    }
+
+    /* ---------- piezas comunes ---------- */
+    .section { padding-top: var(--section); }
+
+    .split {
+        display: grid;
+        grid-template-columns: var(--axis) 1fr;
+        gap: var(--gap);
+    }
+
+    .side {
+        font-size: var(--t-small);
+        line-height: 1.5;
+        color: var(--soft);
+        max-width: 26ch;
+    }
+
+    .split > .side {
+        position: sticky;
+        top: 2rem;
+        align-self: start;
+    }
+
+    .cid-grid .side { position: static; }
+
+    .side em { color: var(--ink); font-style: normal; font-weight: 600; }
+
+    h2 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: var(--t-h2);
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        max-width: 22ch;
+    }
+
+    h3 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: var(--t-h3);
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    .body { min-width: 0; }
+
+    .lede {
+        font-size: var(--t-lead);
+        line-height: 1.5;
+        max-width: 44ch;
+        margin-top: 1rem;
+    }
+
+    .blocklist { list-style: none; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+
+    .blocklist a {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1.5rem;
+        padding: 0.55rem 0;
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+    }
+
+    .blocklist a:hover { color: var(--accent); }
+
+    .blocklist span {
+        font-family: var(--text);
+        font-weight: 400;
+        font-size: var(--t-small);
+        color: var(--soft);
+        text-align: right;
+    }
+
+    .cols { columns: 2 21rem; column-gap: clamp(1.75rem, 3.5vw, 4rem); }
+
+    .item {
+        break-inside: avoid;
+        margin-bottom: 1.4rem;
+    }
+
+    .item:last-child { margin-bottom: 0; }
+
+    .item strong { font-weight: 600; }
+
+    .eg {
+        display: block;
+        font-style: italic;
+        color: var(--soft);
+        padding-left: 1.25rem;
+        margin-top: 0.15rem;
+        font-size: 0.97em;
+    }
+
+    .eg q { quotes: "«" "»"; font-style: normal; }
+
+    mark {
+        background: var(--accent);
+        color: var(--accent-ink);
+        padding: 0 0.15em;
+    }
+
+    .ok { color: var(--ink); font-style: normal; font-family: var(--display); font-weight: 600; font-size: 0.78em; }
+    .no { color: var(--accent); font-style: normal; font-family: var(--display); font-weight: 600; font-size: 0.78em; }
+
+    /* ---------- tablero de apertura ---------- */
+    .board {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-auto-rows: minmax(0, 1fr);
+        gap: 8px;
+        height: clamp(24rem, 58svh, 36rem);
+        margin-top: 2px;
+    }
+
+    .tile { position: relative; overflow: hidden; }
+    .tile-slogan { grid-column: 1 / span 8; grid-row: 1 / span 2; background: var(--field); color: var(--field-ink); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: clamp(1.25rem, 2.4vw, 2.25rem); }
+    .tile-figure { grid-column: 9 / span 4; grid-row: 1; background: var(--accent); color: var(--accent-ink); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(1rem, 2vw, 1.5rem); }
+    .tile-photo { grid-column: 9 / span 4; grid-row: 2; }
+    .tile-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .tile-slogan .tile-quote {
+        font-family: var(--text);
+        font-size: clamp(1.15rem, 1.65vw, 1.6rem);
+        line-height: 1.35;
+        letter-spacing: 0;
+        text-transform: none;
+        font-weight: 400;
+        font-style: italic;
+        max-width: 26ch;
+        color: var(--field-soft);
+    }
+
+    .tile-quote cite {
+        display: block;
+        margin-top: 0.75rem;
+        font-style: normal;
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: var(--t-small);
+        letter-spacing: 0.01em;
+        color: var(--field-ink);
+    }
+
+    .tile-slogan h2 {
+        font-family: var(--display);
+        max-width: none;
+        font-weight: 700;
+        font-size: clamp(2.6rem, 7.4vw, 6.7rem);
+        line-height: 0.86;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+    }
+
+    .tile-figure .num {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(2.6rem, 7.4vw, 6.7rem);
+        line-height: 0.85;
+        letter-spacing: -0.04em;
+    }
+
+    .tile-figure .cap {
+        font-size: var(--t-small);
+        line-height: 1.3;
+        margin-top: 0.6rem;
+        max-width: 12ch;
+    }
+
+    .board-note {
+        display: grid;
+        grid-template-columns: var(--axis) 1fr;
+        gap: var(--gap);
+        padding-top: 8px;
+    }
+
+    .board-note p { max-width: 40ch; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.55; }
+
+    /* ---------- página de color ---------- */
+    .field {
+        background: var(--field);
+        color: var(--field-ink);
+        padding: clamp(3rem, 7vw, 6.5rem) 0;
+        margin-top: var(--section);
+    }
+
+    .field .side, .field .eg { color: var(--field-soft); }
+    .field .side em { color: var(--field-ink); }
+    .field mark { background: var(--accent); color: var(--accent-ink); }
+    .field h2 { color: var(--field-ink); }
+
+    .field .lede { color: var(--field-soft); }
+
+    /* categorías */
+    .cats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+        margin-top: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .cat { border-top: 0; }
+
+    .cat h4 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(1.3rem, 1.9vw, 1.5rem);
+        letter-spacing: -0.025em;
+        line-height: 1.05;
+    }
+
+    .cat p { font-size: 0.97em; color: var(--field-soft); margin-top: 0.4rem; line-height: 1.45; }
+    .cat .eg { color: var(--field-ink); opacity: 0.85; padding-left: 0; }
+
+    .preps {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: clamp(1.15rem, 2vw, 1.5rem);
+        line-height: 1.35;
+        letter-spacing: -0.02em;
+        max-width: 24ch;
+        margin-top: clamp(2rem, 4vw, 3rem);
+    }
+
+    /* ---------- Cid ---------- */
+    .cid-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: start;
+    }
+
+    .cid-facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(1.25rem, 2.5vw, 2.5rem);
+        margin-top: clamp(2rem, 4vw, 3.25rem);
+    }
+
+    .cid-facts .item { margin-bottom: 0; }
+
+    .plate { position: relative; }
+
+    .plate img { width: 100%; height: auto; }
+
+    .plate figcaption {
+        font-size: var(--t-small);
+        line-height: 1.4;
+        color: var(--field-soft);
+        margin-top: 0.75rem;
+        max-width: 34ch;
+    }
+
+    .beats {
+        list-style: none;
+        counter-reset: beat;
+        margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .beats li {
+        counter-increment: beat;
+        position: relative;
+        padding: 0 0 clamp(1rem, 2vw, 1.4rem) 2.4rem;
+        line-height: 1.45;
+        max-width: 46ch;
+    }
+
+    .beats li::before {
+        content: counter(beat);
+        position: absolute;
+        left: 0;
+        top: 0.05em;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: var(--t-small);
+        color: var(--accent);
+    }
+
+    .beats li strong {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 0.98em;
+        letter-spacing: -0.01em;
+        display: block;
+    }
+
+    /* ---------- tablas ---------- */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.25rem;
+        font-size: 1rem;
+        text-align: left;
+    }
+
+    caption {
+        text-align: left;
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: var(--t-small);
+        color: var(--soft);
+        padding-bottom: 0.5rem;
+    }
+
+    th, td { padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--table-line); vertical-align: top; }
+    th { font-family: var(--display); font-weight: 600; font-size: var(--t-small); color: var(--soft); }
+    td:first-child { font-weight: 600; white-space: nowrap; }
+
+    /* ---------- repaso ---------- */
+    .repaso-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        margin-top: clamp(2rem, 4vw, 3.5rem);
+        align-items: start;
+    }
+
+    .checklist { list-style: none; }
+
+    .checklist li + li { margin-top: 0.15rem; }
+
+    .checklist label {
+        display: flex;
+        gap: 0.8rem;
+        align-items: flex-start;
+        padding: 0.7rem 0;
+        cursor: pointer;
+        line-height: 1.4;
+        font-size: 0.98em;
+    }
+
+    .checklist input {
+        appearance: none;
+        flex: none;
+        width: 1.1rem;
+        height: 1.1rem;
+        margin-top: 0.2rem;
+        border: 1.5px solid var(--soft);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+    }
+
+    .checklist input:checked { background: var(--ink); border-color: var(--ink); }
+
+    .checklist input:checked::after {
+        content: "";
+        width: 0.28rem;
+        height: 0.55rem;
+        border: solid var(--ground);
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg) translateY(-1px);
+    }
+
+    .checklist input:checked + span { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+    .cl-meta {
+        display: flex;
+        align-items: baseline;
+        gap: 0.9rem;
+        flex-wrap: wrap;
+        font-size: var(--t-small);
+        color: var(--soft);
+        margin-top: 0.75rem;
+    }
+
+    .cl-meta b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    .link-btn {
+        font: inherit;
+        font-size: var(--t-small);
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+        cursor: pointer;
+    }
+
+    .link-btn:hover { color: var(--accent); }
+
+    /* test */
+    .quiz { background: var(--tone); padding: clamp(1.25rem, 2.5vw, 2rem); }
+
+    .quiz-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        font-family: var(--display);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--soft);
+    }
+
+    .quiz-q {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: var(--t-lead);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        margin-top: 1rem;
+        min-height: 3.4em;
+    }
+
+    .quiz-opts { display: grid; gap: 0.5rem; margin-top: 1rem; }
+
+    .quiz-opt {
+        font: inherit;
+        font-family: var(--display);
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-align: left;
+        background: var(--ground);
+        color: var(--ink);
+        border: 0;
+        padding: 0.7rem 0.9rem;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .quiz-opt:hover { background: var(--ink); color: var(--ground); }
+    .quiz-opt[disabled] { cursor: default; }
+    .quiz-opt[data-state="ok"] { background: var(--ink); color: var(--ground); }
+    .quiz-opt[data-state="bad"] { background: var(--accent); color: var(--accent-ink); }
+
+    .quiz-fb { font-size: 0.95em; line-height: 1.45; margin-top: 0.9rem; min-height: 3.2em; }
+    .quiz-fb strong { font-family: var(--display); font-size: 0.9em; }
+
+    .quiz-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.5rem; }
+
+    .quiz-next {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 0.9rem;
+        background: none;
+        border: 0;
+        color: var(--ink);
+        cursor: pointer;
+        padding: 0.4rem 0;
+    }
+
+    .quiz-next:hover { color: var(--accent); }
+    .quiz-next[hidden] { display: none; }
+
+    /* ---------- cierre ---------- */
+    .close {
+        background: var(--close-ground);
+        color: var(--close-ink);
+        margin-top: var(--section);
+        padding: clamp(3.5rem, 9vw, 8rem) 0 clamp(2rem, 4vw, 3rem);
+    }
+
+    .close h2 {
+        font-size: clamp(2.2rem, 5.6vw, 4.7rem);
+        max-width: 16ch;
+        color: var(--close-ink);
+    }
+
+    .close p { margin-top: 1.25rem; max-width: 34ch; font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
+
+    .close .btn { background: var(--close-ink); color: var(--close-ground); margin-top: 2rem; }
+    .close .btn:hover { background: var(--field); color: var(--field-ink); }
+
+    footer { padding-top: clamp(3rem, 6vw, 5rem); font-size: 0.875rem; line-height: 1.5; }
+
+    .credits { display: grid; grid-template-columns: var(--axis) 1fr; gap: var(--gap); }
+
+    .credits ul { list-style: none; }
+    .credits li + li { margin-top: 0.35rem; }
+    .credits a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+    .credits a:hover { opacity: 0.75; }
+
+    .credits .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.5rem;
+        margin-top: 1.5rem;
+        opacity: 0.8;
+    }
+
+    /* ---------- animación de entrada ---------- */
+    .in { animation: rise-in 0.6s ease both; }
+
+    @keyframes rise-in {
+        from { opacity: 0; transform: translateY(18px); }
+    }
+
+    /* ---------- pantallas medianas: el eje pasa arriba ---------- */
+    @media (max-width: 1120px) {
+        .hero-copy, .split, .board-note, .credits { grid-template-columns: 1fr; gap: 1.25rem; }
+        .hero-copy { gap: 1.75rem; }
+        .side { max-width: 52ch; }
+        .split > .side { position: static; }
+        .hero-side { padding-top: 0; }
+        .cid-grid { grid-template-columns: 1fr; gap: 2rem; }
+        .cid-grid .plate { max-width: 22rem; }
+        .cid-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* ---------- móvil ---------- */
+    @media (max-width: 900px) {
+        .topbar nav .navlink { display: none; }
+        .mosaic { grid-template-columns: 1fr 1fr; height: 34svh; }
+        .mosaic figure:nth-child(3) { display: none; }
+        .hero-copy, .split, .board-note, .credits { grid-template-columns: 1fr; gap: 1.5rem; }
+        .hero-side { padding-top: 0; }
+        h1, .hero-main h1 { font-size: clamp(2.2rem, 9.5vw, 3rem); max-width: 12ch; }
+        .board { grid-template-columns: 1fr 1fr; height: auto; }
+        .tile-slogan { grid-column: 1 / span 2; grid-row: 1; min-height: 15rem; }
+        .tile-figure { grid-column: 1; grid-row: 2; min-height: 11rem; }
+        .tile-photo { grid-column: 2; grid-row: 2; min-height: 11rem; }
+        .tile-slogan h2 { font-size: clamp(2.4rem, 13vw, 4rem); }
+        .cats { grid-template-columns: 1fr; gap: 1.5rem; }
+        .cid-grid, .repaso-grid { grid-template-columns: 1fr; }
+        .cols { columns: 1; }
+        .board-note p { max-width: none; }
+        .preps { max-width: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .mosaic .stack img { transition: none; }
+        * { animation: none !important; }
+    }
+
+    /* ---------- impresión ---------- */
+    @media print {
+        @page { margin: 14mm 15mm; }
+
+        :root, :root[data-theme="dark"] {
+            --ground: #fff;
+            --ink: #000;
+            --soft: #333;
+            --tone: #fff;
+            --accent: #000;
+            --accent-ink: #fff;
+            --field: #fff;
+            --field-ink: #000;
+            --field-soft: #333;
+            --table-line: #bbb;
         }
 
-        :root {
-                    /* Exam Performance / Gaming Palette */
-            --primary: #ffffff;
-                    --secondary: #1a1a2e;
-                    --accent: #e94560; /* Gaming red/pink accent */
-                    --bg-primary: #120a2a;
-                    --bg-card: #1a0f2e;
-                    --bg-hover: #2d1b4e;
-                    --text-primary: #f0e6d2;
-                    --text-secondary: #a85d85;
-                    --text-muted: #6b3a5f;
-                    --border: #5a2d72;
-            
-            /* UI Elements */
-            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.8);
-                    --shadow-glow: 0 0 20px rgba(233, 69, 96, 0.4);
-                    --glow-pulse: 0 0 15px rgba(233, 69, 96, 0.6);
-            
-            /* Spacing */
-            --spacing-unit: 8px;
-        }
-
-        body {
-                font-family: system-ui, -apple-system, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.5;
-            padding: 0;
-            text-transform: uppercase; /* Adidas aesthetic */
-            letter-spacing: 0.05em;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
-
-        /* Branding Header */
-        .brand-header {
-            display: flex;
-                    justify-content: flex-start;
-            align-items: center;
-                    gap: 2rem;
-                    padding: 2rem 1rem;
-                    margin-bottom: 3rem;
-                    background: linear-gradient(135deg, var(--bg-primary), var(--bg-card));
-                    border-radius: 0 0 12px 12px;
-        }
-
-                .performance-logo {
-            display: flex;
-                    align-items: center;
-                    gap: 1rem;
-                }
-
-                .glow {
-                    width: 20px;
-                    height: 20px;
-                    background: var(--accent);
-                    border-radius: 50%;
-                    box-shadow: var(--glow-pulse);
-                    animation: pulse-glow 2s ease-in-out infinite;
-                }
-
-                @keyframes pulse-glow {
-                    0%, 100% { opacity: 1; }
-                    50% { opacity: 0.7; }
-        }
-
-                .performance-logo span {
-                    font-family: 'Baloo 2', cursive;
-                    font-size: 2rem;
-                    font-weight: 700;
-                    color: var(--primary);
-                    text-shadow: 0 0 10px var(--glow-pulse);
-        }
-
-        h1 {
-                    font-family: 'Comfortaa', cursive;
-                    font-weight: 700;
-                    font-size: 3rem;
-                    color: var(--accent);
-                    text-shadow: 0 0 15px var(--glow-pulse);
-            margin: 0;
-                    text-transform: uppercase;
-                    letter-spacing: 0.3em;
-        }
-
-        .section {
-            margin-bottom: 5rem;
-        }
-
-        .section-title {
-                    font-family: 'Comfortaa', cursive;
-            font-weight: 800;
-            font-size: 2rem;
-                    color: var(--accent);
-            margin-bottom: 2rem;
-                    border-left: 8px solid var(--accent);
-            padding-left: 1.5rem;
-            font-style: italic;
-                    text-shadow: 0 0 10px var(--glow-pulse);
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: none;
-            border-radius: 0;
-            padding: 2.5rem;
-            margin-bottom: 1rem;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.2s;
-        }
-
-        .card:hover {
-            background: #1a1a1a;
-        }
-
-        .card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 30px;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05));
-        }
-
-        .card-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            font-style: italic;
-        }
-
-        .example-box {
-            background: var(--secondary);
-            border: 1px solid var(--primary);
-            padding: 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 0;
-        }
-
-        .example-title {
-            color: var(--primary);
-            font-weight: 800;
-            font-size: 0.8rem;
-            letter-spacing: 0.2em;
-        }
-
-        .visual-diagram {
-            background: #000;
-            border: 1px solid #333;
-            padding: 2rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-transform: none;
-        }
-
-        .item {
-            padding: 1.5rem;
-            margin: 0.5rem 0;
-            background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 0;
-        }
-
-        .item:hover {
-            border-color: var(--primary);
-        }
-
-        .item-title {
-            font-weight: 800;
-            font-size: 1.1rem;
-            font-style: italic;
-        }
-
-        .item-desc {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            text-transform: none;
-        }
-
-        .print-btn {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-                    background: linear-gradient(135deg, var(--primary), var(--accent));
-                    color: white;
-            font-weight: 900;
-            text-transform: uppercase;
-            padding: 1.2rem 3rem;
-            border-radius: 0;
-            font-style: italic;
-                    box-shadow: var(--glow-pulse);
-                    border: 2px solid var(--accent);
-                }
-
-                .print-btn:hover {
-                    background: linear-gradient(135deg, #ff6b35, #e94560);
-                    transform: scale(1.05);
-        }
-
-        .performance-badge {
-            display: inline-block;
-                    background: linear-gradient(135deg, var(--accent), #ff6b35);
-            color: white;
-            padding: 2px 8px;
-            font-size: 0.7rem;
-            font-weight: 900;
-                    text-transform: uppercase;
-                    letter-spacing: 0.1em;
-            margin-bottom: 0.5rem;
-                    box-shadow: 0 0 10px var(--glow-pulse);
-                }
-
-                .PRO {
-                    background: linear-gradient(135deg, #ffd700, #ff6b35) !important;
-                    box-shadow: 0 0 15px rgba(255, 107, 53, 0.5) !important;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 1rem;
-            }
-            h1 {
-                font-size: 1.75rem;
-            }
-            .print-btn {
-                bottom: 1rem;
-                right: 1rem;
-                padding: 0.75rem 1.5rem;
-            }
-        }
-
-        @media print {
-            .print-btn {
-                display: none;
-            }
-            body {
-                background: white;
-                color: black;
-            }
-            .card, .item, .example-box {
-                background: white;
-                border-color: #ccc;
-            }
-        }
-    </style>
+        body { font-size: 10.5pt; }
+        .topbar, .mosaic, .hero-actions, .quiz, .no-print, .close .btn { display: none !important; }
+        .hero-copy, .split, .credits { display: block; }
+        h1 { font-size: 26pt; max-width: none; }
+        .section, .field, .close { padding-top: 14pt; margin-top: 14pt; }
+        .field, .close { background: #fff; color: #000; }
+        .field h2, .field .lede, .close h2 { color: #000; }
+        .section, .field { break-before: page; }
+        .item, .cat, .beats li, .repaso-grid, table, tr { break-inside: avoid; }
+        .cols { columns: 2; }
+        .cats { grid-template-columns: 1fr 1fr 1fr; }
+        .checklist input { border-color: #000; }
+        a { text-decoration: none; }
+    }
+</style>
 </head>
 <body>
-    <div class="container">
-        <header class="brand-header">
-            <div class="three-stripes">
-                <div class="stripe"></div>
-                <div class="stripe"></div>
-                <div class="stripe"></div>
-            </div>
-            <h1>EXAM PERFORMANCE</h1>
-            <div class="three-stripes">
-                <div class="stripe"></div>
-                <div class="stripe"></div>
-                <div class="stripe"></div>
-            </div>
-        </header>
 
-        <!-- BLOQUE 1: COMUNICACIÃ“N Y LENGUA -->
-        <div class="section">
-            <h2 class="section-title">EQUIPMENT: LENGUA Y COMUNICACIÃ“N</h2>
+<header class="topbar">
+    <div class="topbar-in wrap">
+        <a class="wordmark" href="#top">Lengua y Literatura<span>Resumen de examen</span></a>
+        <nav aria-label="Secciones">
+            <a class="navlink" href="#lengua">Lengua</a>
+            <a class="navlink" href="#literatura">Literatura</a>
+            <a class="navlink" href="#repaso">Repaso</a>
+            <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Cambiar de tema">
+                <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+            <button class="icon-btn" id="printBtn" type="button" aria-label="Imprimir el resumen" title="Imprimir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+            </button>
+        </nav>
+    </div>
+</header>
 
-            <!-- PROPIEDADES TEXTUALES -->
-            <div class="card">
-                <span class="performance-badge">PRO LEVEL</span>
-                <h3 class="card-title">PROPIEDADES TEXTUALES</h3>
+<main id="top">
 
-                <div class="item">
-                    <div class="item-title">ADECUACIÃ“N</div>
-                    <div class="item-desc">ADAPTING TO THE GAME SITUATION</div>
-                    
-                    <div class="example-box">
-                        <div class="example-title">FIELD DATA:</div>
-                        <div class="example-content">
-                            <strong>âŒ NO-GO:</strong> "COLEGA, TU PROPUESTA MOLA" (OFFICIAL)<br>
-                            <strong>âœ… MATCH READY:</strong> "SU PROPUESTA ES INTERESANTE"
-                        </div>
-                    </div>
-                </div>
-
-                    <div class="visual-diagram">
-                        ðŸ“± WhatsApp â†’ Informal<br>
-                        ðŸ“§ Email trabajo â†’ Formal<br>
-                        ðŸ“„ Examen â†’ AcadÃ©mico
-                    </div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">2ï¸âƒ£ COHERENCIA</div>
-                    <div class="item-desc">Unidad temÃ¡tica y organizaciÃ³n lÃ³gica</div>
-                    
-                    <div class="example-box">
-                        <div class="example-title">ðŸ’¡ Ejemplo:</div>
-                        <div class="example-content">
-                            <strong>âŒ Incoherente:</strong> "Me gusta el fÃºtbol. Ayer comÃ­ pizza. Los gatos tienen bigotes."<br>
-                            <strong>âœ… Coherente:</strong> "Me gusta el fÃºtbol. Mi equipo favorito es el Barcelona. Veo todos sus partidos."
-                        </div>
-                    </div>
-
-                    <div class="visual-diagram">
-                        IntroducciÃ³n â†’ Desarrollo â†’ ConclusiÃ³n<br>
-                        ðŸ“Œ Todo sobre UN tema central
-                    </div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">3ï¸âƒ£ COHESIÃ“N</div>
-                    <div class="item-desc">ConexiÃ³n entre las partes del texto</div>
-                    
-                    <div class="example-box">
-                        <div class="example-title">ðŸ’¡ Ejemplos de mecanismos:</div>
-                        <div class="example-content">
-                            <strong>â€¢ Pronombres:</strong> "MarÃ­a llegÃ³. <u>Ella</u> traÃ­a flores."<br>
-                            <strong>â€¢ Conectores:</strong> "EstudiÃ© mucho, <u>por tanto</u> aprobÃ©."<br>
-                            <strong>â€¢ SinÃ³nimos:</strong> "El <u>perro</u> jugaba. El <u>can</u> estaba feliz."<br>
-                            <strong>â€¢ Elipsis:</strong> "Juan canta y MarÃ­a [canta] baila."
-                        </div>
-                    </div>
-
-                    <div class="visual-diagram">
-                        ðŸ”— OraciÃ³n 1 â†’ [conector] â†’ OraciÃ³n 2<br>
-                        Todo conectado como una cadena
-                    </div>
-                </div>
-            </div>
-
-            <!-- FUNCIONES DEL LENGUAJE -->
-            <div class="card">
-                <h3 class="card-title">ðŸ—£ï¸ Funciones del Lenguaje</h3>
-
-                <div class="item">
-                    <div class="item-title">ðŸ“° INFORMATIVA / REFERENCIAL</div>
-                    <div class="item-desc">Transmitir informaciÃ³n objetiva</div>
-                    <div class="example-box">
-                        <div class="example-title">ðŸ’¡ Ejemplo:</div>
-                        <div class="example-content">
-                            "El agua hierve a 100Â°C"<br>
-                            "MaÃ±ana habrÃ¡ lluvia en Madrid"<br>
-                            "La fotosÃ­ntesis produce oxÃ­geno"
-                        </div>
-                    </div>
-                    <div class="visual-diagram">ðŸ“Š Noticias â€¢ ðŸ“š Libros de texto â€¢ ðŸ“„ Informes</div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">â¤ï¸ EXPRESIVA / EMOTIVA</div>
-                    <div class="item-desc">Expresar sentimientos y emociones</div>
-                    <div class="example-box">
-                        <div class="example-title">ðŸ’¡ Ejemplo:</div>
-                        <div class="example-content">
-                            "Â¡QuÃ© feliz estoy!"<br>
-                            "Me siento tan triste hoy..."<br>
-                            "Â¡Ay, quÃ© dolor!"
-                        </div>
-                    </div>
-                    <div class="visual-diagram">ðŸ“” Diario personal â€¢ ðŸ’Œ Carta Ã­ntima â€¢ ðŸŽµ PoesÃ­a lÃ­rica</div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">ðŸ‘‰ APELATIVA / CONATIVA</div>
-                    <div class="item-desc">Influir en el receptor</div>
-                    <div class="example-box">
-                        <div class="example-title">ðŸ’¡ Ejemplo:</div>
-                        <div class="example-content">
-                            "Compra ahora y ahorra 50%"<br>
-                            "Cierra la puerta, por favor"<br>
-                            "Â¡Vota por el cambio!"
-                        </div>
-                    </div>
-                    <div class="visual-diagram">ðŸ“º Publicidad â€¢ ðŸŽ¯ Ã“rdenes â€¢ ðŸ—³ï¸ Propaganda</div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">âœ¨ POÃ‰TICA / ESTÃ‰TICA</div>
-                    <div class="item-desc">Crear belleza con el lenguaje</div>
-                    <div class="example-box">
-                        <div class="example-title">ðŸ’¡ Ejemplo:</div>
-                        <div class="example-content">
-                            "Verde que te quiero verde" (GarcÃ­a Lorca)<br>
-                            "Era del aÃ±o la estaciÃ³n florida"<br>
-                            Eslogan: "Just Do It"
-                        </div>
-                    </div>
-                    <div class="visual-diagram">ðŸ“– Literatura â€¢ ðŸŽ­ Teatro â€¢ ðŸ’« EslÃ³ganes creativos</div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">ðŸ“ž FÃTICA</div>
-                    <div class="item-desc">Iniciar, mantener o cerrar el contacto</div>
-                    <div class="example-box">
-                        <div class="example-title">ðŸ’¡ Ejemplo:</div>
-                        <div class="example-content">
-                            "Â¿Diga?"<br>
-                            "Â¿Me escuchas?"<br>
-                            "Buenos dÃ­as"<br>
-                            "Â¿Entiendes?"
-                        </div>
-                    </div>
-                    <div class="visual-diagram">â˜Žï¸ Llamadas â€¢ ðŸ’¬ Saludos â€¢ ðŸ‘‹ Despedidas</div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">ðŸ“š METALINGÃœÃSTICA</div>
-                    <div class="item-desc">Hablar sobre la lengua misma</div>
-                    <div class="example-box">
-                        <div class="example-title">ðŸ’¡ Ejemplo:</div>
-                        <div class="example-content">
-                            "La palabra 'casa' es un sustantivo"<br>
-                            "'Hola' se escribe con H"<br>
-                            "Esta oraciÃ³n tiene 5 palabras"
-                        </div>
-                    </div>
-                    <div class="visual-diagram">ðŸ“• Diccionarios â€¢ ðŸ“˜ GramÃ¡ticas â€¢ ðŸ‘¨â€ðŸ« Clases de lengua</div>
-                </div>
-            </div>
-
-            <!-- MORFOLOGÃA -->
-            <div class="card">
-                <h3 class="card-title">ðŸ”¤ MorfologÃ­a</h3>
-
-                <div class="item">
-                    <div class="item-title">ðŸŒ³ LEXEMA (raÃ­z)</div>
-                    <div class="item-desc">La parte que lleva el significado principal</div>
-                    <div class="visual-diagram">
-                        LIBR- â†’ libro, librerÃ­a, librero<br>
-                        PAN- â†’ pan, panadero, panaderÃ­a
-                    </div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">ðŸ”§ MORFEMAS FLEXIVOS</div>
-                    <div class="item-desc">Indican gÃ©nero, nÃºmero, tiempo o persona. No crean una palabra nueva</div>
-                    <div class="visual-diagram">
-                        niÃ±-o / niÃ±-a<br>
-                        cas-a / cas-as<br>
-                        cant-o / cant-Ã©
-                    </div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">âž• MORFEMAS DERIVATIVOS</div>
-                    <div class="item-desc">Prefijos y sufijos que crean palabras nuevas</div>
-                    <div class="example-box">
-                        <div class="example-content">
-                            <strong>Prefijo:</strong> in- + feliz = infeliz<br>
-                            <strong>Sufijo:</strong> feliz + -mente = felizmente
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FORMACIÃ“N DE PALABRAS -->
-            <div class="card">
-                <h3 class="card-title">âš™ï¸ FormaciÃ³n de palabras</h3>
-
-                <div class="item">
-                    <div class="item-title">1ï¸âƒ£ DERIVACIÃ“N</div>
-                    <div class="item-desc">AÃ±adir prefijos o sufijos</div>
-                    <div class="visual-diagram">Ãºtil â†’ inÃºtil â†’ inutilidad</div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">2ï¸âƒ£ COMPOSICIÃ“N</div>
-                    <div class="item-desc">Unir dos palabras que ya existen solas</div>
-                    <div class="example-box">
-                        <div class="example-content">saca + corchos = sacacorchos Â· pelo + rojo = pelirrojo</div>
-                    </div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">3ï¸âƒ£ PARASÃNTESIS</div>
-                    <div class="item-desc">Prefijo y sufijo a la vez. No existe la palabra intermedia</div>
-                    <div class="example-box">
-                        <div class="example-content">en- + cabeza + -ar = encabezar (no existen "encabeza" ni "cabezar")</div>
-                    </div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">4ï¸âƒ£ ACRONIMIA</div>
-                    <div class="item-desc">Sigla que se lee como una palabra</div>
-                    <div class="visual-diagram">ONG Â· OVNI Â· DNI</div>
-                </div>
-
-                <div class="item">
-                    <div class="item-title">5ï¸âƒ£ ACORTAMIENTO</div>
-                    <div class="item-desc">Recortar una palabra larga</div>
-                    <div class="visual-diagram">fotografÃ­a â†’ foto Â· bicicleta â†’ bici Â· profesor â†’ profe</div>
-                </div>
-            </div>
-
-            <!-- CATEGORÃAS GRAMATICALES -->
-            <div class="card">
-                <h3 class="card-title">ðŸ“š CategorÃ­as gramaticales</h3>
-
-                <div class="item">
-                    <div class="item-title">1. Sustantivo</div>
-                    <div class="item-desc">Nombra personas, cosas o ideas</div>
-                    <div class="example-box"><div class="example-content">persona, mesa, amor</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">2. Adjetivo</div>
-                    <div class="item-desc">Califica al sustantivo. Grados: positivo, comparativo, superlativo</div>
-                    <div class="example-box"><div class="example-content">rojo Â· mÃ¡s alto que Â· altÃ­simo</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">3. Determinantes</div>
-                    <div class="item-desc">AcompaÃ±an al nombre: artÃ­culos, demostrativos, posesivos, indefinidos, numerales</div>
-                    <div class="example-box"><div class="example-content">el, esta, mi, algÃºn, tres</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">4. Pronombres</div>
-                    <div class="item-desc">Sustituyen al nombre</div>
-                    <div class="example-box"><div class="example-content">yo, tÃº, Ã©l, me, te, se</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">5. Verbo</div>
-                    <div class="item-desc">AcciÃ³n o estado. Modos: indicativo, subjuntivo, imperativo</div>
-                    <div class="example-box"><div class="example-content">canto (indicativo) Â· cante (subjuntivo) Â· canta (imperativo)</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">6. Adverbio</div>
-                    <div class="item-desc">Modifica al verbo, al adjetivo o a otro adverbio</div>
-                    <div class="example-box"><div class="example-content">aquÃ­, hoy, bien, mucho</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">7. PreposiciÃ³n</div>
-                    <div class="item-desc">Enlaza palabras. Hay que sabÃ©rselas</div>
-                    <div class="visual-diagram">a, ante, bajo, con, contra, de, desde, en, entre, hacia, hasta, para, por, segÃºn, sin, sobre, tras</div>
-                </div>
-                <div class="item">
-                    <div class="item-title">8. ConjunciÃ³n</div>
-                    <div class="item-desc">Une oraciones o palabras del mismo tipo</div>
-                    <div class="example-box"><div class="example-content">y, o, pero, porque, que, si</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">9. InterjecciÃ³n</div>
-                    <div class="item-desc">Expresa una emociÃ³n de golpe</div>
-                    <div class="example-box"><div class="example-content">Â¡ay! Â· Â¡oh!</div></div>
-                </div>
-            </div>
-
-            <!-- SINTAGMAS -->
-            <div class="card">
-                <h3 class="card-title">ðŸ”— Sintagmas</h3>
-
-                <div class="item">
-                    <div class="item-title">SN Â· Nominal</div>
-                    <div class="item-desc">NÃºcleo: sustantivo o pronombre</div>
-                    <div class="visual-diagram">[El coche rojo de mi padre]</div>
-                </div>
-                <div class="item">
-                    <div class="item-title">SV Â· Verbal</div>
-                    <div class="item-desc">NÃºcleo: verbo. Es el predicado</div>
-                    <div class="visual-diagram">MarÃ­a [come manzanas]</div>
-                </div>
-                <div class="item">
-                    <div class="item-title">SAdj Â· Adjetival</div>
-                    <div class="item-desc">NÃºcleo: adjetivo</div>
-                    <div class="visual-diagram">[muy orgulloso de ti]</div>
-                </div>
-                <div class="item">
-                    <div class="item-title">SAdv Â· Adverbial</div>
-                    <div class="item-desc">NÃºcleo: adverbio</div>
-                    <div class="visual-diagram">[bastante lejos de aquÃ­]</div>
-                </div>
-                <div class="item">
-                    <div class="item-title">SPrep Â· Preposicional</div>
-                    <div class="item-desc">PreposiciÃ³n + tÃ©rmino</div>
-                    <div class="visual-diagram">[de Madrid] Â· [para ti] Â· [sin dinero]</div>
-                </div>
-                <div class="example-box">
-                    <div class="example-title">Funciones que hay que reconocer</div>
-                    <div class="example-content">Sujeto Â· Predicado Â· CD Â· CI Â· CC Â· Atributo</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- BLOQUE 2: LITERATURA -->
-        <div class="section">
-            <h2 class="section-title">ðŸ“— BLOQUE 2: Literatura</h2>
-
-            <div class="card">
-                <h3 class="card-title">âœ¨ Recursos literarios</h3>
-
-                <div class="item">
-                    <div class="item-title">ðŸ’« MetÃ¡fora</div>
-                    <div class="item-desc">Identifica dos cosas parecidas, sin decir "como"</div>
-                    <div class="example-box"><div class="example-content">"Tus ojos son dos luceros"</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸ”„ SÃ­mil</div>
-                    <div class="item-desc">ComparaciÃ³n con como, cual o parece</div>
-                    <div class="example-box"><div class="example-content">"Tus dientes como perlas"</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸ—£ï¸ PersonificaciÃ³n</div>
-                    <div class="item-desc">Da cualidades humanas a un objeto o animal</div>
-                    <div class="example-box"><div class="example-content">"El viento susurra"</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸ“ HipÃ©rbole</div>
-                    <div class="item-desc">ExageraciÃ³n</div>
-                    <div class="example-box"><div class="example-content">"LlorÃ© un rÃ­o de lÃ¡grimas"</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">âš–ï¸ AntÃ­tesis</div>
-                    <div class="item-desc">Junta ideas contrarias</div>
-                    <div class="example-box"><div class="example-content">"Vivo sin vivir en mÃ­"</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸ”€ HipÃ©rbaton</div>
-                    <div class="item-desc">Cambia el orden normal de las palabras</div>
-                    <div class="example-box"><div class="example-content">"Del monte en la ladera"</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸ· Metonimia</div>
-                    <div class="item-desc">Nombra algo con otra cosa relacionada</div>
-                    <div class="example-box"><div class="example-content">"BebÃ­ dos copas" (el contenido, no el vaso)</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸŽ¨ Sinestesia</div>
-                    <div class="item-desc">Mezcla dos sentidos</div>
-                    <div class="example-box"><div class="example-content">"Colores chillones" (vista + oÃ­do)</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸŽ€ EpÃ­teto</div>
-                    <div class="item-desc">Adjetivo de una cualidad que ya tiene la cosa</div>
-                    <div class="example-box"><div class="example-content">"Blanca nieve"</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸ˜ IronÃ­a</div>
-                    <div class="item-desc">Dice lo contrario de lo que quiere decir</div>
-                    <div class="example-box"><div class="example-content">Llegas empapado y te dicen: "Â¡QuÃ© buen dÃ­a hace!"</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸŽµ AnÃ¡fora</div>
-                    <div class="item-desc">Repite palabras al principio de varios versos o frases</div>
-                    <div class="example-box"><div class="example-content">"Temprano madrugÃ³ la madrugada, temprano estÃ¡s rodando por el suelo."</div></div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸ”¤ AliteraciÃ³n</div>
-                    <div class="item-desc">Repite el mismo sonido</div>
-                    <div class="example-box"><div class="example-content">"El ruido con que rueda la ronca tempestad"</div></div>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3 class="card-title">ðŸ“ MÃ©trica</h3>
-
-                <div class="item">
-                    <div class="item-title">ðŸ”— Sinalefa</div>
-                    <div class="item-desc">La vocal final de una palabra se une con la inicial de la siguiente y cuentan como una sÃ­laba</div>
-                    <div class="visual-diagram">co-mo_u-na = 3 sÃ­labas (no 4)</div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸŽ¯ Ley del acento final</div>
-                    <div class="visual-diagram">
-                        Aguda (amor) â†’ +1<br>
-                        Llana (casa) â†’ igual<br>
-                        EsdrÃºjula (pÃ¡jaro) â†’ âˆ’1
-                    </div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸ“Š Versos</div>
-                    <div class="example-box">
-                        <div class="example-content">
-                            <strong>Arte menor:</strong> 2 a 8 sÃ­labas. El mÃ¡s usado es el octosÃ­labo (8).<br>
-                            <strong>Arte mayor:</strong> 9 o mÃ¡s. EndecasÃ­labo (11) y alejandrino (14).
-                        </div>
-                    </div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸŽµ Rima</div>
-                    <div class="example-box">
-                        <div class="example-content">
-                            <strong>Consonante:</strong> coinciden vocales y consonantes (viento / momento).<br>
-                            <strong>Asonante:</strong> solo coinciden las vocales (casa / alma).
-                        </div>
-                    </div>
-                </div>
-                <div class="item">
-                    <div class="item-title">ðŸ“œ Estrofas</div>
-                    <div class="example-box">
-                        <div class="example-content">
-                            Pareado: 2 versos<br>
-                            Terceto: 3 versos<br>
-                            Cuarteto: 4 versos, rima ABBA<br>
-                            Redondilla: 4 versos de arte menor, rima abba<br>
-                            Romance: octosÃ­labos, rima asonante en los pares<br>
-                            Soneto: 14 versos (2 cuartetos + 2 tercetos)
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3 class="card-title">ðŸ° Edad Media (siglos V-XV)</h3>
-                <div class="item">
-                    <div class="item-desc">Sociedad en tres estamentos: nobleza, clero y pueblo. Feudalismo. La Iglesia controla la cultura. Mucho se transmite de boca en boca, con los juglares.</div>
-                    <div class="visual-diagram">Temas: honor Â· religiÃ³n Â· amor cortÃ©s Â· muerte</div>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3 class="card-title">ðŸŽ¤ PoesÃ­a popular</h3>
-                <div class="item">
-                    <div class="item-title">Jarchas (s. X-XI)</div>
-                    <div class="item-desc">Primeros textos en romance. MozÃ¡rabes, muy cortos (2-4 versos). Una mujer se queja de que el amado no estÃ¡.</div>
-                </div>
-                <div class="item">
-                    <div class="item-title">Villancicos (s. XV)</div>
-                    <div class="item-desc">Canciones populares, no tienen por quÃ© ser de Navidad. Llevan estribillo y glosa. Temas: amor y naturaleza.</div>
-                </div>
-                <div class="item">
-                    <div class="item-title">Cantigas de amigo (s. XIII-XIV)</div>
-                    <div class="item-desc">En gallego-portuguÃ©s. Habla una muchacha de su enamorado. Usan paralelismo.</div>
-                </div>
-                <div class="item">
-                    <div class="item-title">Mester de clerecÃ­a</div>
-                    <div class="item-desc">Lo escriben clÃ©rigos cultos. Estrofa: cuaderna vÃ­a (4 versos de 14 sÃ­labas, rima AAAA).</div>
-                    <div class="example-box">
-                        <div class="example-content">
-                            Milagros de Nuestra SeÃ±ora (Berceo)<br>
-                            Libro de buen amor (Arcipreste de Hita)
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card" style="border: 2px solid var(--primary); box-shadow: var(--shadow-glow);">
-                <h3 class="card-title">âš”ï¸ Cantar de Mio Cid (hacia 1200)</h3>
-                <div class="visual-diagram">
-                    Ãšnico cantar de gesta castellano casi completo<br>
-                    3.735 versos Â· anÃ³nimo Â· verso irregular (14-16) Â· rima asonante
-                </div>
-                <div class="item">
-                    <div class="item-title">Argumento en una lÃ­nea</div>
-                    <div class="item-desc">Lo destierran sin razÃ³n, conquista Valencia, recupera el honor, el rey le perdona, casa a sus hijas con los infantes de CarriÃ³n, estos las maltratan, el Cid gana el juicio y las hijas acaban casadas con infantes de Navarra y AragÃ³n.</div>
-                </div>
-                <div class="item">
-                    <div class="item-title">Los 3 cantares</div>
-                    <div class="example-box">
-                        <div class="example-content">
-                            1. Cantar del destierro<br>
-                            2. Cantar de las bodas<br>
-                            3. Cantar de la afrenta de Corpes
-                        </div>
-                    </div>
-                </div>
-                <div class="item">
-                    <div class="item-title">Temas y personaje</div>
-                    <div class="example-box">
-                        <div class="example-content">
-                            El eje es el honor: se pierde, se recupera y aumenta.<br>
-                            TambiÃ©n: justicia, lealtad y ascenso social.<br>
-                            El Cid es un hÃ©roe realista: buen vasallo, buen padre, estratega, mesurado y religioso.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- FOOTER -->
-        <div style="text-align: center; padding: 3rem; color: var(--text-muted);">
-            <p style="font-size: 1.1rem; margin-bottom: 1rem;">Â¡Ã‰xito en tu examen! ðŸŽ“</p>
-            <p>Estudia los ejemplos visuales para memorizar mejor cada concepto ðŸ“šâœ¨</p>
-        </div>
+    <!-- ===== HÉROE ===== -->
+    <div class="mosaic">
+        <figure>
+            <img src="assets/opt/nebrija.webp" width="1200" height="1762" alt="Prólogo de la Gramática castellana de Nebrija, impreso en Salamanca en 1492" fetchpriority="high">
+        </figure>
+        <figure class="stack" aria-label="Manuscritos de la literatura medieval castellana">
+            <img class="on" src="assets/opt/cantigas-detalle.webp" width="1100" height="839" alt="Miniatura de las Cantigas de Santa María: el rey Alfonso X rodeado de escribas">
+            <img src="assets/opt/cid.webp" width="1100" height="1445" alt="Primera página del manuscrito del Cantar de mio Cid, copiado por Per Abbat">
+            <img src="assets/opt/batalla.webp" width="1024" height="941" alt="Miniatura medieval con un ejército a caballo y estandartes">
+        </figure>
+        <figure>
+            <img src="assets/opt/cid.webp" width="1100" height="1445" alt="Folio del Cantar de mio Cid con letra gótica y manchas de tinta" loading="lazy">
+        </figure>
     </div>
 
-    <button class="print-btn" onclick="window.print()">ðŸ–¨ï¸ Imprimir</button>
+    <section class="hero-copy wrap">
+        <div class="hero-side">
+            <p><strong>Once apartados.</strong> Teoría, ejemplo y la trampa que se repite en cada examen. Sin relleno, sin vídeos de veinte minutos.</p>
+        </div>
+        <div class="hero-main">
+            <h1>Todo el temario, sin huecos</h1>
+            <p class="standfirst">El resumen completo de Lengua y Literatura para el examen, del análisis del texto al Cantar de mio Cid, con un ejemplo detrás de cada definición.</p>
+            <div class="hero-actions" data-ui>
+                <a class="btn" href="#lengua">Empezar a repasar</a>
+                <a class="link-btn no-print" href="#repaso">Ir directo al test</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TABLERO ===== -->
+    <section class="wrap" aria-label="Qué incluye">
+        <div class="board">
+            <div class="tile tile-slogan">
+                <h2>Todo lo<br>que entra</h2>
+                <p class="tile-quote">«¡Dios, qué buen vasallo, si oviesse buen señor!»<cite>Cantar de mio Cid, verso 20</cite></p>
+            </div>
+            <div class="tile tile-figure">
+                <span class="num">3.735</span>
+                <span class="cap">versos tiene el único cantar de gesta que se conserva</span>
+            </div>
+            <div class="tile tile-photo">
+                <img src="assets/opt/batalla.webp" width="1024" height="941" alt="Miniatura de un ejército almohade con lanzas y estandartes rojos" loading="lazy">
+            </div>
+        </div>
+
+        <div class="board-note">
+            <div></div>
+            <p>Cada apartado trae lo que hay que saber, un ejemplo que lo fija y el error que se cuela en los exámenes. Doce figuras literarias, nueve categorías gramaticales, las preposiciones de corrido y las seis estrofas que se preguntan. Si algo no está aquí, no entra.</p>
+        </div>
+    </section>
+
+    <!-- ===== BLOQUE 1 ===== -->
+    <section class="section wrap" id="lengua">
+        <div class="split">
+            <div class="side">
+                <p><em>Bloque 1.</em> Comunicación y lengua. Seis apartados, de las propiedades del texto a los sintagmas.</p>
+            </div>
+            <div class="body">
+                <h2>La lengua, por dentro</h2>
+                <p class="lede">Empieza por lo que convierte un montón de frases en un texto, y acaba sabiendo desmontar cualquier oración en sintagmas.</p>
+                <ul class="blocklist">
+                    <li><a href="#propiedades">Propiedades textuales<span>adecuación, coherencia, cohesión</span></a></li>
+                    <li><a href="#funciones">Funciones del lenguaje<span>las seis</span></a></li>
+                    <li><a href="#morfologia">Morfología y categorías<span>nueve clases</span></a></li>
+                    <li><a href="#formacion">Formación de palabras<span>cinco procedimientos</span></a></li>
+                    <li><a href="#sintagmas">Sintagmas<span>cinco tipos, seis funciones</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section wrap" id="propiedades">
+        <div class="split">
+            <div class="side"><p><em>Propiedades textuales.</em> Las tres que siempre caen.</p></div>
+            <div class="body">
+                <h3>Un texto se sostiene en tres patas</h3>
+                <div class="cols" style="margin-top:1.25rem">
+                    <div class="item">
+                        <p><strong>Adecuación.</strong> Adaptar el texto a la situación: quién lo lee, dónde y para qué. El registro tiene que encajar con el contexto.</p>
+                        <span class="eg"><span class="no">Así no:</span> «Colega, tu propuesta mola» en un correo oficial. <span class="ok">Así sí:</span> «Su propuesta es interesante».</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Coherencia.</strong> Unidad temática y organización lógica: todo gira en torno a un solo tema, en orden y sin contradicciones.</p>
+                        <span class="eg"><span class="no">Así no:</span> «Me gusta el fútbol. Ayer comí pizza. Los gatos tienen bigotes». <span class="ok">Así sí:</span> «Me gusta el fútbol. Mi equipo es el Barcelona y veo todos sus partidos».</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Cohesión.</strong> Conexión entre las partes mediante pronombres, conectores, sinónimos, repeticiones y elipsis.</p>
+                        <span class="eg">«María llegó. <em>Ella</em> traía flores». «Estudié mucho, <em>por tanto</em> aprobé». «Juan canta y María [canta] baila».</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>El orden que se pide.</strong> Introducción, desarrollo y conclusión, y todo sobre un único tema central. En el comentario de texto, señalar la estructura ya suma.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section wrap" id="funciones">
+        <div class="split">
+            <div class="side"><p><em>Funciones del lenguaje.</em> Seis, según qué elemento de la comunicación carga el peso.</p></div>
+            <div class="body">
+                <h3>Qué hace el mensaje</h3>
+                <div class="cols" style="margin-top:1.25rem">
+                    <div class="item">
+                        <p><strong>Informativa</strong> o referencial. Transmite información objetiva sobre la realidad.</p>
+                        <span class="eg">«El agua hierve a 100 °C». Noticias, libros de texto, informes.</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Expresiva</strong> o emotiva. Expresa sentimientos del emisor.</p>
+                        <span class="eg">«¡Qué feliz estoy!». Diario, carta íntima, poesía lírica.</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Apelativa</strong> o conativa. Busca influir en el receptor.</p>
+                        <span class="eg">«Compra ahora y ahorra un 50 %». Publicidad, órdenes, propaganda.</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Poética</strong> o estética. Crea belleza y llama la atención sobre la forma.</p>
+                        <span class="eg">«Verde que te quiero verde» (García Lorca). Literatura, teatro, eslóganes.</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Fática.</strong> Inicia, mantiene o cierra el contacto, sin apenas contenido.</p>
+                        <span class="eg">«¿Diga?». «¿Me escuchas?». «Buenos días».</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Metalingüística.</strong> Habla sobre la lengua misma.</p>
+                        <span class="eg">«La palabra “casa” es un sustantivo». Diccionarios y gramáticas.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- página de color: categorías -->
+    <section class="field" id="morfologia">
+        <div class="wrap">
+            <div class="split">
+                <div class="side"><p><em>Morfología.</em> De qué está hecha una palabra y en qué clase cae cada una.</p></div>
+                <div class="body">
+                    <h2>Nueve clases de palabra, y las preposiciones</h2>
+                    <p class="lede">El lexema lleva el significado; los morfemas flexivos cambian género, número, tiempo o persona sin crear palabras nuevas; los derivativos, prefijos y sufijos, sí las crean.</p>
+                </div>
+            </div>
+
+            <div class="cats">
+                <div class="cat">
+                    <h4>Sustantivo</h4>
+                    <p>Nombra personas, cosas o ideas.</p>
+                    <span class="eg">persona, mesa, amor</span>
+                </div>
+                <div class="cat">
+                    <h4>Adjetivo</h4>
+                    <p>Califica al sustantivo. Grados: positivo, comparativo y superlativo.</p>
+                    <span class="eg">rojo, más alto que, altísimo</span>
+                </div>
+                <div class="cat">
+                    <h4>Determinante</h4>
+                    <p>Acompaña al nombre: artículos, demostrativos, posesivos, indefinidos y numerales.</p>
+                    <span class="eg">el, esta, mi, algún, tres</span>
+                </div>
+                <div class="cat">
+                    <h4>Pronombre</h4>
+                    <p>Sustituye al nombre.</p>
+                    <span class="eg">yo, tú, él, me, te, se</span>
+                </div>
+                <div class="cat">
+                    <h4>Verbo</h4>
+                    <p>Acción o estado. Modos: indicativo, subjuntivo e imperativo.</p>
+                    <span class="eg">canto, cante, canta</span>
+                </div>
+                <div class="cat">
+                    <h4>Adverbio</h4>
+                    <p>Modifica al verbo, al adjetivo o a otro adverbio.</p>
+                    <span class="eg">aquí, hoy, bien, mucho</span>
+                </div>
+                <div class="cat">
+                    <h4>Conjunción</h4>
+                    <p>Une oraciones o palabras del mismo tipo.</p>
+                    <span class="eg">y, o, pero, porque, que, si</span>
+                </div>
+                <div class="cat">
+                    <h4>Interjección</h4>
+                    <p>Expresa una emoción de golpe.</p>
+                    <span class="eg">¡ay!, ¡oh!</span>
+                </div>
+                <div class="cat">
+                    <h4>Preposición</h4>
+                    <p>Enlaza palabras. Van aquí todas, de memoria.</p>
+                    <span class="eg">a, ante, bajo, con…</span>
+                </div>
+            </div>
+
+            <p class="preps">a · ante · bajo · con · contra · de · desde · en · entre · hacia · hasta · para · por · según · sin · sobre · tras</p>
+        </div>
+    </section>
+
+    <section class="section wrap" id="formacion">
+        <div class="split">
+            <div class="side"><p><em>Formación de palabras.</em> Cinco procedimientos, y la diferencia entre flexión y derivación.</p></div>
+            <div class="body">
+                <h3>Cómo se fabrican las palabras</h3>
+                <div class="cols" style="margin-top:1.25rem">
+                    <div class="item">
+                        <p><strong>Derivación.</strong> Añadir prefijos o sufijos.</p>
+                        <span class="eg">útil → inútil → inutilidad</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Composición.</strong> Unir dos palabras que ya existen por separado.</p>
+                        <span class="eg">saca + corchos = sacacorchos · pelo + rojo = pelirrojo</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Parasíntesis.</strong> Prefijo y sufijo a la vez, sin palabra intermedia.</p>
+                        <span class="eg">en- + cabeza + -ar = encabezar (no existen «encabeza» ni «cabezar»)</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Acronimia.</strong> Sigla que se lee como una palabra.</p>
+                        <span class="eg">ONG · OVNI · DNI</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Acortamiento.</strong> Recortar una palabra larga.</p>
+                        <span class="eg">fotografía → foto · bicicleta → bici · profesor → profe</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>La trampa.</strong> «Niña» no es otra palabra que «niño»: es el mismo lexema con otro flexivo. «Infeliz» sí es nueva, porque el prefijo deriva.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section wrap" id="sintagmas">
+        <div class="split">
+            <div class="side"><p><em>Sintagmas.</em> El núcleo decide el tipo, y el tipo decide la función.</p></div>
+            <div class="body">
+                <h3>Cinco grupos, seis funciones</h3>
+                <div class="cols" style="margin-top:1.25rem">
+                    <div class="item">
+                        <p><strong>SN, nominal.</strong> Núcleo: sustantivo o pronombre.</p>
+                        <span class="eg">[El coche rojo de mi padre]</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>SV, verbal.</strong> Núcleo: verbo. Funciona como predicado.</p>
+                        <span class="eg">María [come manzanas]</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>SAdj, adjetival.</strong> Núcleo: adjetivo.</p>
+                        <span class="eg">[muy orgulloso de ti]</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>SAdv, adverbial.</strong> Núcleo: adverbio.</p>
+                        <span class="eg">[bastante lejos de aquí]</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>SPrep, preposicional.</strong> Preposición más término, que suele ser un SN.</p>
+                        <span class="eg">[de Madrid] · [para ti] · [sin dinero]</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Funciones.</strong> Sujeto, predicado, complemento directo, complemento indirecto, complemento circunstancial y atributo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOQUE 2 ===== -->
+    <section class="section wrap" id="literatura">
+        <div class="split">
+            <div class="side"><p><em>Bloque 2.</em> Literatura. Figuras, métrica, Edad Media y el Cantar de mio Cid.</p></div>
+            <div class="body">
+                <h2>La literatura, con su ejemplo delante</h2>
+                <p class="lede">Identificar una figura es señalar las palabras exactas que la producen. Aquí cada recurso viene con su cita para que no haya duda.</p>
+                <ul class="blocklist">
+                    <li><a href="#recursos">Recursos literarios<span>doce figuras</span></a></li>
+                    <li><a href="#metrica">Métrica<span>sinalefa, rima, estrofas</span></a></li>
+                    <li><a href="#edadmedia">Edad Media<span>siglos V a XV</span></a></li>
+                    <li><a href="#edadmedia">Poesía popular y clerecía<span>jarchas, cantigas, cuaderna vía</span></a></li>
+                    <li><a href="#cid">Cantar de mio Cid<span>siete pasos</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section wrap" id="recursos">
+        <div class="split">
+            <div class="side"><p><em>Recursos literarios.</em> Doce figuras, cuatro de sonido y forma, ocho de significado.</p></div>
+            <div class="body">
+                <h3>Las doce que se preguntan</h3>
+                <div class="cols" style="margin-top:1.25rem">
+                    <div class="item"><p><strong>Metáfora.</strong> Identifica dos cosas parecidas sin decir «como».</p><span class="eg">«Tus ojos son dos luceros»</span></div>
+                    <div class="item"><p><strong>Símil.</strong> Comparación expresa con «como», «cual» o «parece».</p><span class="eg">«Tus dientes como perlas»</span></div>
+                    <div class="item"><p><strong>Personificación.</strong> Da cualidades humanas a un objeto o animal.</p><span class="eg">«El viento susurra»</span></div>
+                    <div class="item"><p><strong>Hipérbole.</strong> Exageración desmedida.</p><span class="eg">«Lloré un río de lágrimas»</span></div>
+                    <div class="item"><p><strong>Antítesis.</strong> Junta dos ideas contrarias.</p><span class="eg">«Vivo sin vivir en mí»</span></div>
+                    <div class="item"><p><strong>Hipérbaton.</strong> Altera el orden normal de las palabras.</p><span class="eg">«Del monte en la ladera» (por «en la ladera del monte»)</span></div>
+                    <div class="item"><p><strong>Metonimia.</strong> Nombra algo con otra cosa relacionada.</p><span class="eg">«Bebí dos copas» (el contenido, no el vaso)</span></div>
+                    <div class="item"><p><strong>Sinestesia.</strong> Mezcla dos sentidos en una imagen.</p><span class="eg">«Colores chillones» (vista y oído)</span></div>
+                    <div class="item"><p><strong>Epíteto.</strong> Adjetivo que repite una cualidad que el sustantivo ya tiene.</p><span class="eg">«Blanca nieve» · «el que en buena hora nació»</span></div>
+                    <div class="item"><p><strong>Ironía.</strong> Se dice lo contrario de lo que se quiere dar a entender.</p><span class="eg">Llegas empapado y te dicen: «¡Qué buen día hace!»</span></div>
+                    <div class="item"><p><strong>Anáfora.</strong> Repite palabras al principio de varios versos.</p><span class="eg">«Temprano madrugó la madrugada, / temprano estás rodando por el suelo»</span></div>
+                    <div class="item"><p><strong>Aliteración.</strong> Repite el mismo sonido de forma perceptible.</p><span class="eg">«El ruido con que rueda la ronca tempestad»</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section wrap" id="metrica">
+        <div class="split">
+            <div class="side"><p><em>Métrica.</em> Contar sílabas, medir versos y reconocer la estrofa.</p></div>
+            <div class="body">
+                <h3>Del verso a la estrofa</h3>
+                <div class="cols" style="margin-top:1.25rem">
+                    <div class="item">
+                        <p><strong>Sinalefa.</strong> La vocal final de una palabra se une con la inicial de la siguiente y cuenta como una sola sílaba.</p>
+                        <span class="eg">co-mo_u-na = 3 sílabas, no 4</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Ley del acento final.</strong> Si el verso acaba en palabra aguda se suma una sílaba; si es llana, se queda igual; si es esdrújula, se resta una.</p>
+                        <span class="eg">amor +1 · casa igual · pájaro −1</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Versos.</strong> Arte menor, de 2 a 8 sílabas, con el octosílabo como rey. Arte mayor, de 9 en adelante: endecasílabo (11) y alejandrino (14).</p>
+                    </div>
+                    <div class="item">
+                        <p><strong>Rima.</strong> Consonante cuando coinciden vocales y consonantes desde la última vocal acentuada; asonante cuando solo coinciden las vocales.</p>
+                        <span class="eg">viento / momento · casa / alma</span>
+                    </div>
+                </div>
+
+                <table>
+                    <caption>Las estrofas que hay que saber</caption>
+                    <thead>
+                        <tr><th>Estrofa</th><th>Versos</th><th>Rima</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Pareado</td><td>2</td><td>Consonante, AA</td></tr>
+                        <tr><td>Terceto</td><td>3</td><td>Arte mayor, ABA</td></tr>
+                        <tr><td>Cuarteto</td><td>4</td><td>Arte mayor, ABBA</td></tr>
+                        <tr><td>Redondilla</td><td>4</td><td>Arte menor, abba</td></tr>
+                        <tr><td>Romance</td><td>Serie</td><td>Octosílabos con asonante en los pares y libres los impares</td></tr>
+                        <tr><td>Soneto</td><td>14</td><td>Dos cuartetos y dos tercetos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section wrap" id="edadmedia">
+        <div class="split">
+            <div class="side"><p><em>Edad Media.</em> Siglos V a XV: sociedad estamental, feudalismo y una cultura en manos de la Iglesia.</p></div>
+            <div class="body">
+                <h3>Quién escribía y para quién</h3>
+                <div class="cols" style="margin-top:1.25rem">
+                    <div class="item">
+                        <p><strong>Sociedad.</strong> Tres estamentos: nobleza, clero y pueblo. Feudalismo, y la Iglesia controlando la cultura.</p>
+                    </div>
+                    <div class="item">
+                        <p><strong>Transmisión.</strong> Mucho se difunde de boca en boca, con los juglares, y lo que se conserva es lo que alguien copió a mano.</p>
+                    </div>
+                    <div class="item">
+                        <p><strong>Temas.</strong> Honor, religión, amor cortés y muerte. La vida como tránsito hacia la eternidad.</p>
+                    </div>
+                    <div class="item">
+                        <p><strong>Jarchas</strong> (s. X–XI). Primeras manifestaciones en romance. Mozárabes, de 2 a 4 versos: una mujer se lamenta por la ausencia del amado.</p>
+                    </div>
+                    <div class="item">
+                        <p><strong>Villancicos</strong> (s. XV). Canciones populares que no tienen por qué ser navideñas: estribillo más glosa, y temas de amor y naturaleza.</p>
+                    </div>
+                    <div class="item">
+                        <p><strong>Cantigas de amigo</strong> (s. XIII–XIV). En gallego-portugués: una muchacha habla de su enamorado, con paralelismo.</p>
+                    </div>
+                    <div class="item">
+                        <p><strong>Mester de clerecía.</strong> Poesía culta de clérigos en cuaderna vía: cuatro versos alejandrinos de 14 sílabas con rima AAAA.</p>
+                        <span class="eg">Milagros de Nuestra Señora, de Berceo · Libro de buen amor, del Arcipreste de Hita</span>
+                    </div>
+                    <div class="item">
+                        <p><strong>Cantares de gesta.</strong> Poemas narrativos de héroes, de verso irregular (14 a 16 sílabas) y rima asonante, que los juglares recitaban. Temas: batallas, honor y lealtad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Cid ===== -->
+    <section class="field" id="cid">
+        <div class="wrap">
+            <div class="cid-grid">
+                <div>
+                    <div class="side" style="margin-bottom:1.5rem"><p><em>Cantar de mio Cid.</em> Hacia 1200. Único cantar de gesta castellano conservado casi completo.</p></div>
+                    <h2>El Cid, en siete pasos</h2>
+                    <figure class="plate" style="margin-top:2rem">
+                        <img src="assets/opt/cid.webp" width="1100" height="1445" alt="Primer folio del manuscrito del Cantar de mio Cid, copiado por Per Abbat hacia 1200" loading="lazy">
+                        <figcaption>3.735 versos, anónimos, en verso irregular de 14 a 16 sílabas y rima asonante. Primer folio del manuscrito.</figcaption>
+                    </figure>
+                </div>
+                <div>
+                    <p class="lede">Lo destierran sin razón, conquista Valencia, recupera el honor, el rey le perdona, casa a sus hijas con los infantes de Carrión, estos las maltratan, el Cid gana el juicio y las hijas acaban casadas con infantes de Navarra y Aragón.</p>
+
+                    <ol class="beats">
+                        <li><strong>Destierro injusto.</strong> El rey Alfonso destierra al Cid, que sale de Castilla y deja a su mujer y a sus hijas en el monasterio de Cardeña.</li>
+                        <li><strong>Conquista de Valencia.</strong> Con sus mesnadas gana batallas y toma Valencia; desde allí envía regalos al rey.</li>
+                        <li><strong>Perdón real.</strong> El rey lo perdona y permite que la familia se reúna con él en Valencia.</li>
+                        <li><strong>Bodas de las hijas.</strong> Los infantes de Carrión piden casarse con doña Elvira y doña Sol por interés, y el rey lo concierta.</li>
+                        <li><strong>Afrenta de Corpes.</strong> Humillados por su cobardía, los infantes azotan a las hijas y las abandonan en el robledal.</li>
+                        <li><strong>Juicio y duelo.</strong> El Cid pide justicia ante las cortes de Toledo y sus caballeros vencen a los infantes.</li>
+                        <li><strong>Nuevas bodas.</strong> Las hijas se casan con los infantes de Navarra y Aragón: el honor no solo se recupera, sube.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="cid-facts">
+                <div class="item">
+                    <p><strong>Temas.</strong> El honor es el eje: se pierde, se recupera y aumenta. También la justicia, la lealtad y el ascenso social.</p>
+                </div>
+                <div class="item">
+                    <p><strong>El personaje.</strong> Héroe realista: buen vasallo, buen padre, estratega, mesurado y religioso.</p>
+                </div>
+                <div class="item">
+                    <p><strong>Estilo.</strong> Realismo y epítetos épicos («el que en buena hora nació»), con fórmulas repetidas por el juglar.</p>
+                </div>
+                <div class="item">
+                    <p><strong>Los tres cantares.</strong> Destierro, bodas y afrenta de Corpes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== REPASO ===== -->
+    <section class="section wrap" id="repaso">
+        <div class="split">
+            <div class="side"><p><em>Repaso.</em> Marca lo que ya te sabes y compruébalo con seis preguntas.</p></div>
+            <div class="body">
+                <h2>Antes de entrar al examen</h2>
+                <p class="lede">Las casillas se guardan en este navegador, así que puedes cerrar y seguir mañana. El test cambia de preguntas cada vez.</p>
+            </div>
+        </div>
+
+        <div class="repaso-grid">
+            <div>
+                <h3 style="margin-bottom:0.5rem">Lo que hay que llevar sabido</h3>
+                <ul class="checklist" id="checklist">
+                    <li><label><input type="checkbox" data-key="c1"><span>Las tres propiedades textuales y las seis funciones del lenguaje</span></label></li>
+                    <li><label><input type="checkbox" data-key="c2"><span>Lexema frente a morfemas, y los cinco tipos de formación</span></label></li>
+                    <li><label><input type="checkbox" data-key="c3"><span>Las nueve categorías y las preposiciones de corrido</span></label></li>
+                    <li><label><input type="checkbox" data-key="c4"><span>Los cinco sintagmas, sus núcleos y las funciones sintácticas</span></label></li>
+                    <li><label><input type="checkbox" data-key="c5"><span>Las doce figuras con un ejemplo propio de cada una</span></label></li>
+                    <li><label><input type="checkbox" data-key="c6"><span>Sinalefa, ley del acento final, rima y las seis estrofas</span></label></li>
+                    <li><label><input type="checkbox" data-key="c7"><span>Jarchas, villancicos, cantigas y mester de clerecía</span></label></li>
+                    <li><label><input type="checkbox" data-key="c8"><span>Cid: los tres cantares, el argumento en orden y los temas</span></label></li>
+                </ul>
+                <p class="cl-meta"><span><b id="clDone">0</b> de 8</span><button class="link-btn" id="clReset" type="button">Reiniciar</button></p>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom:0.5rem">Seis preguntas sueltas</h3>
+                <div class="quiz">
+                    <div class="quiz-top">
+                        <span id="quizCount">1 / 6</span>
+                        <span id="quizScore">0 aciertos</span>
+                    </div>
+                    <p class="quiz-q" id="quizQ">Cargando…</p>
+                    <div class="quiz-opts" id="quizOpts"></div>
+                    <p class="quiz-fb" id="quizFb" role="status" aria-live="polite"></p>
+                    <div class="quiz-foot">
+                        <button class="quiz-next" id="quizNext" type="button" hidden>Siguiente</button>
+                        <button class="link-btn" id="quizRestart" type="button" hidden>Otra tanda</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CIERRE ===== -->
+    <section class="close">
+        <div class="wrap">
+            <h2>Que no te pille a medias</h2>
+            <p>Imprímelo, subraya lo que se te olvida y vuelve al test hasta que salga todo a la primera.</p>
+            <button class="btn" type="button" id="printBtn2">Imprimir el resumen</button>
+
+            <footer>
+                <div class="credits">
+                    <div>
+                        <p>Lengua y Literatura · resumen de examen.<br>Once apartados, dos bloques, cero relleno.</p>
+                        <p class="meta">
+                            <a href="#top">Volver arriba</a>
+                            <span>Hecho para estudiar</span>
+                        </p>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>Imágenes: <a href="https://commons.wikimedia.org/wiki/File:Gramatica_castellana_Nebrija_1492.jpg">Gramática castellana de Nebrija, 1492</a>, dominio público.</li>
+                            <li><a href="https://commons.wikimedia.org/wiki/File:Cantar_de_mio_Cid_f._1r_(rep).jpg">Cantar de mio Cid, f. 1r</a>, copiado por Per Abbat, dominio público.</li>
+                            <li><a href="https://commons.wikimedia.org/wiki/File:Cantigas_1.jpg">Miniatura de las Cantigas de Santa María</a>, dominio público.</li>
+                            <li><a href="https://commons.wikimedia.org/wiki/File:Miniatura_representant_l%E2%80%99ex%C3%A8rcit_almohade.jpg">Miniatura de un ejército almohade</a>, dominio público.</li>
+                        </ul>
+                        <p class="meta">Todas las imágenes proceden de Wikimedia Commons y se reproducen sin modificaciones.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+</main>
+
+<script>
+(function () {
+    "use strict";
+
+    var root = document.documentElement;
+    var themeBtn = document.getElementById("themeBtn");
+    var metaColor = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(dark) {
+        if (dark) { root.setAttribute("data-theme", "dark"); }
+        else { root.setAttribute("data-theme", "light"); }
+        themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+        themeBtn.setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+        if (metaColor) metaColor.setAttribute("content", dark ? "#14171a" : "#eeefe8");
+    }
+
+    applyTheme(root.getAttribute("data-theme") === "dark");
+
+    themeBtn.addEventListener("click", function () {
+        var dark = root.getAttribute("data-theme") !== "dark";
+        applyTheme(dark);
+        try { localStorage.setItem("lengua-tema", dark ? "oscuro" : "claro"); } catch (e) {}
+    });
+
+    function doPrint() { window.print(); }
+    document.getElementById("printBtn").addEventListener("click", doPrint);
+    document.getElementById("printBtn2").addEventListener("click", doPrint);
+
+    /* ---------- entrada de secciones ----------
+       Sin estado oculto: el contenido se pinta siempre; la entrada la da el
+       propio navegador al hacer scroll (nada queda invisible si falla el JS). */
+    (function () {
+        var risers = document.querySelectorAll(".split, .board, .board-note, .cid-grid, .repaso-grid");
+        if (!("IntersectionObserver" in window)) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add("in");
+                    io.unobserve(e.target);
+                }
+            });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+
+        risers.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top > window.innerHeight) io.observe(el);
+            else el.classList.add("in");
+        });
+    })();
+
+    /* ---------- pase de imágenes del héroe ---------- */
+    var frames = document.querySelectorAll(".mosaic .stack img");
+    if (frames.length > 1) {
+        var i = 0;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce) {
+            setInterval(function () {
+                if (document.hidden) return;
+                frames[i].classList.remove("on");
+                i = (i + 1) % frames.length;
+                frames[i].classList.add("on");
+            }, 6000);
+        }
+    }
+
+    /* ---------- checklist ---------- */
+    var KEY = "lengua-resumen-repaso-v2";
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("#checklist input"));
+    var done = document.getElementById("clDone");
+
+    function readState() {
+        try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+        catch (e) { return {}; }
+    }
+
+    function saveState(s) {
+        try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    }
+
+    function updateCount() {
+        done.textContent = boxes.filter(function (b) { return b.checked; }).length;
+    }
+
+    var state = readState();
+    boxes.forEach(function (b) {
+        if (state[b.getAttribute("data-key")]) b.checked = true;
+        b.addEventListener("change", function () {
+            state[b.getAttribute("data-key")] = b.checked;
+            saveState(state);
+            updateCount();
+        });
+    });
+    updateCount();
+
+    document.getElementById("clReset").addEventListener("click", function () {
+        state = {};
+        saveState(state);
+        boxes.forEach(function (b) { b.checked = false; });
+        updateCount();
+    });
+
+    /* ---------- test ---------- */
+    var BANK = [
+        { q: "«El viento susurra» es una…", opts: ["Metáfora", "Personificación", "Hipérbaton"], a: 1, why: "Atribuye una acción humana, susurrar, a algo que no habla." },
+        { q: "¿Qué propiedad falla en «Me gusta el fútbol. Ayer comí pizza. Los gatos tienen bigotes»?", opts: ["Adecuación", "Cohesión", "Coherencia"], a: 2, why: "No hay unidad temática: son tres ideas sin relación." },
+        { q: "«Bebí dos copas» es una…", opts: ["Metonimia", "Sinestesia", "Hipérbole"], a: 0, why: "Se nombra el contenido por el recipiente que lo contiene." },
+        { q: "En «co-mo_u-na», ¿cuántas sílabas se cuentan?", opts: ["Cuatro", "Tres", "Dos"], a: 1, why: "La sinalefa une la vocal final de «como» con la inicial de «una»." },
+        { q: "Un soneto son…", opts: ["Catorce versos: dos cuartetos y dos tercetos", "Catorce versos: tres cuartetos y un pareado", "Doce versos de arte menor"], a: 0, why: "Dos cuartetos (4 + 4) y dos tercetos (3 + 3)." },
+        { q: "«en- + cabeza + -ar = encabezar» es…", opts: ["Derivación", "Parasíntesis", "Composición"], a: 1, why: "Prefijo y sufijo a la vez, y no existe la palabra intermedia." },
+        { q: "En «Compra ahora y ahorra un 50 %» predomina la función…", opts: ["Apelativa", "Informativa", "Metalingüística"], a: 0, why: "El mensaje busca que el receptor haga algo." },
+        { q: "La rima asonante es la que…", opts: ["Coincide en vocales y consonantes", "Solo coincide en las vocales", "No se repite nunca"], a: 1, why: "Desde la última vocal acentuada solo coinciden las vocales: casa / alma." },
+        { q: "«Blanca nieve» es un…", opts: ["Epíteto", "Símil", "Hipérbaton"], a: 0, why: "El adjetivo repite una cualidad que la nieve ya tiene." },
+        { q: "Si un verso acaba en palabra aguda, al contar sílabas…", opts: ["Se suma una", "Se resta una", "Queda igual"], a: 0, why: "Aguda +1, llana igual, esdrújula −1." },
+        { q: "¿Cuántos cantares tiene el Cantar de mio Cid?", opts: ["Dos", "Tres", "Cuatro"], a: 1, why: "Destierro, bodas y afrenta de Corpes." },
+        { q: "La cuaderna vía son…", opts: ["Cuatro versos alejandrinos con rima AAAA", "Cuatro octosílabos con rima abba", "Tres versos endecasílabos"], a: 0, why: "Es la estrofa del mester de clerecía: 14 sílabas y rima consonante en los cuatro." },
+        { q: "Un SPrep tiene como núcleo…", opts: ["Un sustantivo", "Una preposición", "Un verbo"], a: 1, why: "Preposición más término; el término suele ser un SN." },
+        { q: "El verso de once sílabas se llama…", opts: ["Alejandrino", "Octosílabo", "Endecasílabo"], a: 2, why: "El alejandrino tiene 14 y el octosílabo, 8." }
+    ];
+
+    var TOTAL = 6;
+    var qEl = document.getElementById("quizQ");
+    var optsEl = document.getElementById("quizOpts");
+    var fbEl = document.getElementById("quizFb");
+    var nextBtn = document.getElementById("quizNext");
+    var restartBtn = document.getElementById("quizRestart");
+    var countEl = document.getElementById("quizCount");
+    var scoreEl = document.getElementById("quizScore");
+
+    var round = [];
+    var idx = 0;
+    var score = 0;
+    var answered = false;
+
+    function shuffle(list) {
+        var a = list.slice();
+        for (var k = a.length - 1; k > 0; k--) {
+            var j = Math.floor(Math.random() * (k + 1));
+            var t = a[k]; a[k] = a[j]; a[j] = t;
+        }
+        return a;
+    }
+
+    function startRound() {
+        round = shuffle(BANK).slice(0, TOTAL);
+        idx = 0;
+        score = 0;
+        restartBtn.hidden = true;
+        scoreEl.textContent = "0 aciertos";
+        render();
+    }
+
+    function render() {
+        answered = false;
+        var q = round[idx];
+        countEl.textContent = (idx + 1) + " / " + TOTAL;
+        qEl.textContent = q.q;
+        fbEl.textContent = "";
+        nextBtn.hidden = true;
+        optsEl.innerHTML = "";
+
+        q.opts.forEach(function (text, n) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "quiz-opt";
+            b.textContent = text;
+            b.addEventListener("click", function () { pick(n); });
+            optsEl.appendChild(b);
+        });
+    }
+
+    function pick(n) {
+        if (answered) return;
+        answered = true;
+
+        var q = round[idx];
+        var buttons = optsEl.querySelectorAll(".quiz-opt");
+
+        Array.prototype.forEach.call(buttons, function (b, k) {
+            b.disabled = true;
+            if (k === q.a) b.setAttribute("data-state", "ok");
+        });
+
+        if (n === q.a) {
+            score++;
+            scoreEl.textContent = score + (score === 1 ? " acierto" : " aciertos");
+            fbEl.innerHTML = "<strong>Correcto.</strong> " + q.why;
+        } else {
+            buttons[n].setAttribute("data-state", "bad");
+            var letter = String.fromCharCode(65 + q.a);
+            fbEl.innerHTML = "<strong>No.</strong> La respuesta es " + letter + ": " + q.opts[q.a].toLowerCase() + ". " + q.why;
+        }
+
+        nextBtn.hidden = false;
+        nextBtn.textContent = idx === TOTAL - 1 ? "Ver resultado" : "Siguiente";
+        nextBtn.focus();
+    }
+
+    nextBtn.addEventListener("click", function () {
+        if (idx === TOTAL - 1) {
+            countEl.textContent = "Fin";
+            qEl.textContent = score + " de " + TOTAL + " aciertos";
+            optsEl.innerHTML = "";
+            fbEl.textContent = score === TOTAL
+                ? "Entero. Cierra el resumen y mañana repites las casillas sin mirar."
+                : score >= 4
+                    ? "Vas bien: vuelve solo a los apartados de las que has fallado."
+                    : "Todavía hay huecos. Repasa el bloque entero antes de otra tanda.";
+            nextBtn.hidden = true;
+            restartBtn.hidden = false;
+            return;
+        }
+        idx++;
+        render();
+    });
+
+    restartBtn.addEventListener("click", startRound);
+
+    startRound();
+})();
+</script>
 </body>
 </html>
